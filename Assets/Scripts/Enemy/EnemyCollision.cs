@@ -12,6 +12,8 @@ namespace Assets.Scripts.Enemy
             if(other.gameObject.TryGetComponent(out PlayerHealth player))
             {
                 player.TakeDamage(_damage);
+                //player.OnHealthChanged?.Invoke();
+                gameObject.SetActive(false);
             }
         }
     }
