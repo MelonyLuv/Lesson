@@ -39,12 +39,6 @@ namespace Assets.Scripts.Player.Weapon
             SetStats(0);
             SetupWeapon();
             Activate();
-            LevelUp();
-            LevelUp();
-            LevelUp();
-            LevelUp();
-            LevelUp();
-            LevelUp();
         }
 
         public override void LevelUp()

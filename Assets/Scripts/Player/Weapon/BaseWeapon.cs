@@ -13,7 +13,7 @@ namespace Assets.Scripts.Player.Weapon
     {
 
         [SerializeField] private List<WeaponStats> _weaponStats = new List<WeaponStats>();
-        [SerializeField] private float _damage;
+        [SerializeField] protected float _damage;
         private DiContainer _diContainer;
         private int _currentLevel = 1;
         private int _maxLevel = 8;
