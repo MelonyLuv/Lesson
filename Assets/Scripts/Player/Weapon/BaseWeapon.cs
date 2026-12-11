@@ -15,16 +15,16 @@ namespace Assets.Scripts.Player.Weapon
         [SerializeField] private List<WeaponStats> _weaponStats = new List<WeaponStats>();
         [SerializeField] private float _damage;
         private DiContainer _diContainer;
-        private int _currentHealth = 1;
-        private int _maxHealth = 8;
+        private int _currentLevel = 1;
+        private int _maxLevel = 8;
         public List<WeaponStats> WeaponStats => _weaponStats;
         public float Damage => _damage;
-        public int MaxHealth => _maxHealth;
-        public int CurrentHealth => _currentHealth;
+        public int MaxLevel => _maxLevel;
+        public int CurrentLevel => _currentLevel;
 
         private void Awake() => _diContainer.Inject(this);
 
-        private void Start()
+        protected virtual void Start()
         {
             SetStats(0);
         }
@@ -32,10 +32,11 @@ namespace Assets.Scripts.Player.Weapon
 
         protected virtual void OnTriggerEnter2D(Collider2D other)
         {
-            if (other.gameObject.TryGetComponent(out EnemyHealth enemy))
+            if (other.TryGetComponent(out EnemyHealth enemy))
             {
                 float damage = Random.Range(_damage / 2f, _damage * 1.5f);
                 enemy.TakeDamage(damage);
+                Debug.Log("ОГНЕННЫЙ ШАР СТОЛКНУЛСЯ С: " + other.name);
             }
         }
 
@@ -50,11 +51,11 @@ namespace Assets.Scripts.Player.Weapon
 
         public virtual void LevelUp()
         {
-            if (_currentHealth < _maxHealth)
+            if (_currentLevel < _maxLevel)
             {
-                _currentHealth++;
+                _currentLevel++;
 
-                SetStats(_currentHealth - 1);
+                SetStats(_currentLevel - 1);
             }
         }
     }
