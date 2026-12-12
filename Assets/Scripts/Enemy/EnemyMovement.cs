@@ -13,9 +13,18 @@ public class EnemyMovement : MonoBehaviour
     private PlayerMovement _playerMovement;
     private WaitForSeconds _checkTime = new WaitForSeconds(3f);
     private Coroutine _distanceToHide;
+    private float _initialSpeed;
+    private WaitForSeconds _freeze;
+
+    private void Start()
+    {
+        _initialSpeed = _moveSpeed;
+        _freeze = new WaitForSeconds(_freezeTimer);
+    }
 
     private void OnEnable()
     {
+        
         _distanceToHide = StartCoroutine(CheckDistanceToHide());
     }
 
@@ -35,6 +44,21 @@ public class EnemyMovement : MonoBehaviour
         transform.position += _direction * (_moveSpeed * Time.deltaTime);
         _animator.SetFloat("Horizontal", _direction.x);
         _animator.SetFloat("Vertical", _direction.y);
+    }
+
+    public void FreezeEnemy()
+    {
+        if (gameObject.activeSelf)
+        {
+            StartCoroutine(StartFreeze());
+        }
+    }
+
+    private IEnumerator StartFreeze()
+    {
+        _moveSpeed /= 2f;
+        yield return _freeze;
+        _moveSpeed = _initialSpeed;
     }
 
     private IEnumerator CheckDistanceToHide()
