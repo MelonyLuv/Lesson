@@ -36,7 +36,6 @@ namespace Assets.Scripts.Player.Weapon
             {
                 float damage = Random.Range(_damage / 2f, _damage * 1.5f);
                 enemy.TakeDamage(damage);
-                Debug.Log("ОГНЕННЫЙ ШАР СТОЛКНУЛСЯ С: " + other.name);
             }
         }
 

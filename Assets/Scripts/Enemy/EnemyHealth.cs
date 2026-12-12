@@ -1,15 +1,19 @@
 ﻿using Assets.Scripts.GameCore.Health;
+using Assets.Scripts.GameCore.UI;
 using System.Collections;
 using UnityEngine;
+using Zenject;
 
 namespace Assets.Scripts.Enemy
 {
     public class EnemyHealth : objectHealth
     {
         private WaitForSeconds _tick = new WaitForSeconds(1f);
+        private DamageTextSpawner _damageTextSpawner;
         public override void TakeDamage(float damage)
         {
             base.TakeDamage(damage);
+            _damageTextSpawner.Activate(transform, (int)damage);
 
             if (CurrentHealth <= 0)
                 gameObject.SetActive(false);
@@ -35,5 +39,7 @@ namespace Assets.Scripts.Enemy
                 yield return _tick;
             }
         }
+
+        [Inject] private void Costruct(DamageTextSpawner damageTextSpawner) => _damageTextSpawner = damageTextSpawner;
     }
 }

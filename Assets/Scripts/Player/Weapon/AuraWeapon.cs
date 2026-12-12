@@ -28,7 +28,6 @@ namespace Assets.Scripts.Player.Weapon
             if (other.gameObject.TryGetComponent(out EnemyHealth enemy))
             {
                 _enemyInZone.Add(enemy);
-                Debug.Log("Аура столкнулась с " + other.name);
             }
         }
 
