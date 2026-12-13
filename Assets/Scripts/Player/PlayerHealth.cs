@@ -25,6 +25,16 @@ namespace Player
             if (CurrentHealth <= 0)
                 Debug.Log("Игрок умер");
         }
+        public void UpgradeHealth()
+        {
+            _currentHealth += 10;
+            _maxHealth += 10;
+        }
+
+        public void UpgradeRegeneration()
+        {
+            _regenerationValue++;
+        }
 
         private IEnumerator Regeneration()
         {

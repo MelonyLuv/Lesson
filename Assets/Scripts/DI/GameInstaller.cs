@@ -6,6 +6,8 @@ using Assets.Scripts.GameCore.UI;
 using Assets.Scripts.GameCore.LevelSystem;
 using Assets.Scripts.GameCore.ExperienceSystem;
 using Assets.Scripts.GameCore.UpdateSystem;
+using Assets.Scripts.GameCore.UpgradeSystem;
+using Assets.Scripts.GameCore.Pause;
 
 
 namespace Assets.Scripts.DI
@@ -18,6 +20,8 @@ namespace Assets.Scripts.DI
         [SerializeField] private ExperienceSpawner _experienceSpawner;
         [SerializeField] private PlayerUpgrade _playerUpgrade;
         [SerializeField] private ExperienceSystem _experienceSystem;
+        [SerializeField] private UpgradeWindow _upgradeWindow;
+        [SerializeField] private GamePause _gamePause;
         public override void InstallBindings()
         {
             Container.Bind<GetRandomSpawnPoint>().FromNew().AsSingle().NonLazy();
@@ -27,6 +31,8 @@ namespace Assets.Scripts.DI
             Container.Bind<ExperienceSpawner>().FromInstance(_experienceSpawner).AsSingle().NonLazy();
             Container.Bind<PlayerUpgrade>().FromInstance(_playerUpgrade).AsSingle().NonLazy();
             Container.Bind<ExperienceSystem>().FromInstance(_experienceSystem).AsSingle().NonLazy();
+            Container.Bind<UpgradeWindow>().FromInstance(_upgradeWindow).AsSingle().NonLazy();
+            Container.Bind<GamePause>().FromInstance(_gamePause).AsSingle().NonLazy();
         }
        
     }
