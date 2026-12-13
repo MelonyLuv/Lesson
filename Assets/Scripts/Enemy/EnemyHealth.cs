@@ -1,4 +1,5 @@
-﻿using Assets.Scripts.GameCore.Health;
+﻿using Assets.Scripts.GameCore.ExperienceSystem;
+using Assets.Scripts.GameCore.Health;
 using Assets.Scripts.GameCore.UI;
 using System.Collections;
 using UnityEngine;
@@ -10,13 +11,19 @@ namespace Assets.Scripts.Enemy
     {
         private WaitForSeconds _tick = new WaitForSeconds(1f);
         private DamageTextSpawner _damageTextSpawner;
+        private ExperienceSpawner _experienceSpawner;
         public override void TakeDamage(float damage)
         {
             base.TakeDamage(damage);
             _damageTextSpawner.Activate(transform, (int)damage);
 
             if (CurrentHealth <= 0)
+            {
                 gameObject.SetActive(false);
+                ChanceToDropExperience();
+
+            }
+                
         }
 
         public void Burn(float damage) => StartCoroutine(StartBurn(damage));
@@ -40,6 +47,19 @@ namespace Assets.Scripts.Enemy
             }
         }
 
-        [Inject] private void Costruct(DamageTextSpawner damageTextSpawner) => _damageTextSpawner = damageTextSpawner;
+        private void ChanceToDropExperience()
+        {
+            if (Random.Range(0f,100f) <=33f)
+            {
+                _experienceSpawner.Spawn(transform.position);
+            }
+        }
+
+        [Inject]
+        private void Costruct(DamageTextSpawner damageTextSpawner, ExperienceSpawner experienceSpawner)
+        {
+            _damageTextSpawner = damageTextSpawner;
+            _experienceSpawner = experienceSpawner;
+        }
     }
 }
