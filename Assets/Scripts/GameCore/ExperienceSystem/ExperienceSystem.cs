@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Assets.Scripts.GameCore.UpgradeSystem;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -41,6 +42,8 @@ namespace Assets.Scripts.GameCore.ExperienceSystem
         {
             _currentExperience = 0;
             _currentLevel++;
+            _upgradeWindow.SetActive(true);
+            _upgradeWindow.GetComponent<UpgradeWindow>().GetRandomCard();
             switch (_currentLevel)
             {
                 case <= 20:
