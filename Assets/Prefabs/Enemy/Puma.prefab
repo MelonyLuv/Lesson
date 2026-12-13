@@ -196,7 +196,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _moveSpeed: 3
   _freezeTimer: 3
-  _animator: {fileID: 0}
+  _animator: {fileID: 3385091697827140680}
 --- !u!114 &1849978464684289554
 MonoBehaviour:
   m_ObjectHideFlags: 0

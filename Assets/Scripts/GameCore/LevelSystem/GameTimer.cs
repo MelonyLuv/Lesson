@@ -21,7 +21,7 @@ namespace Assets.Scripts.GameCore.LevelSystem
             while (true)
             {
                 _seconds++;
-                if(_seconds >= 60) 
+                if(_seconds >= 15) 
                  {
                     _minutes++;
                     _seconds = 0;
