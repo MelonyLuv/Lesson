@@ -19,25 +19,19 @@ namespace Assets.Scripts.Enemy
         private GetRandomSpawnPoint _randomSpawnPoint;
         [SerializeField] private ObjectPool _enemyPool;
 
-        private void Start() => _spawnCoroutine = StartCoroutine(Spawn());
+        private void Start() => _interval = new WaitForSeconds(_timeToSpawn);
 
         public void Activate()
+        {
+            _spawnCoroutine = StartCoroutine(Spawn());
+        }
+
+        public void Deactivate()
         {
             if (_spawnCoroutine != null)
             {
                 StopCoroutine(_spawnCoroutine);
             }
-        }
-
-        private void Awake()
-        {
-            _interval = new WaitForSeconds(_timeToSpawn);
-            Activate();
-        }
-
-        public void Deactivate()
-        {
-            throw new System.NotImplementedException();
         }
 
         private IEnumerator Spawn()
